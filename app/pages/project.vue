@@ -27,7 +27,7 @@
          <div style="display: flex;width: max-content;" >
             <button @click="fun(x)" class="link">{{ x.title }}</button>
             <!-- <nuxt-link to="mozoe/1" class="link">فرهنگی</nuxt-link> -->
-            {{ x }}
+     
             <div style="display: flex;flex-wrap: nowrap;" :style="{transform:'translateX('+i+'%)'}">
             <div v-for="value in x.ar" style="width: 150px;height: 50px;background-color: red;margin: 10px;display: flex;justify-content: center;align-items: center;">{{ value }}</div>
 
@@ -50,10 +50,10 @@
 let mozoat=[
     {
         title:"اجتماعی",
-        ar:[3,4]
+        ar:[]
     },{
     title:'فرهنگی',
-    ar:[1,2]
+    ar:[]
 }
 ]
 function fun(x) {

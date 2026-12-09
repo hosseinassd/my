@@ -25,6 +25,10 @@
     
 </template> 
 <script setup>
+
+
+
+
     const tedad=ref(null)
 let gotoform=function(){
     if(tedad.value){
@@ -32,9 +36,12 @@ let gotoform=function(){
     navigateTo('/form')
     }
 }
-let data=await $fetch('/api/y',{
-    method:'POST'
-})
-    console.log(data);
-    
+// let data=await $fetch('/api/y',{
+//     method:'POST'
+// })
+//     console.log(data);
+    onMounted(()=>{
+        console.log(JSON.parse(localStorage.getItem('json1')));
+        
+    })
 </script>

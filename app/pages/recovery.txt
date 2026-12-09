@@ -1,0 +1,141 @@
+<script setup>
+   let url=useRoute().params.id
+   let info=[
+       {
+        title:'sport'
+        ,childern:[
+            {
+                title:'swim',
+                titlefa:'شنا',
+                childern:[
+                    {
+                        title:'ef',
+                        childern:[]
+                    },
+                    {
+                        title:'dola',
+                        childern:[]
+
+                    },
+                ]
+            },
+             {
+                title:'soccer',
+                titlefa:'فوتبال',
+
+                childern:[
+                    {
+                        title:'default'
+                    }
+                ]
+            }
+        ]
+    }
+    ,{
+        title:'culture'
+        ,childern:[
+            {
+                title:'terditions',
+                childern:null
+            }
+        ]
+    }
+]
+let info2=[
+    ['sport',
+    ['swim'],
+    ['soccer']
+]
+    ,['culture']
+]
+console.log(url);
+function findcurrentcategory(parts,data) {
+    let shakheha=[]
+    let current= null
+    let temparray=data
+    console.log(temparray);
+    
+    console.log(parts);
+    for (let i of parts){
+        const found=temparray.find(x=> x.title==i)
+        console.log(found);
+        shakheha.push(found.title)
+        console.log(shakheha);
+        
+    if (found){
+            current=found
+            temparray= found.childern || []
+        
+    }else{
+        return null
+    }
+    }
+    return { current,shakheha}
+}
+let test=findcurrentcategory(url,info)
+console.log(test);
+let shakheha=findcurrentcategory(url,info).shakheha
+let childerns=findcurrentcategory(url,info).current.childern.map(x=> x.title)
+
+//     console.log(childerns2.value);
+    // {{ url }}
+    // <p>{{ info }}</p>
+    // <div v-if="finded">
+    //     <p>yesss</p>
+    //     <!-- <h1>{{ finded.title }} </h1> -->
+    //     <p>noooo</p>
+    // {{ childerns1 }}
+    //     <p>
+    //         زیرشاخه ها
+    //     </p>
+    //     <!-- {{ finded }} -->
+    //  <!-- {{ info2 }} -->
+    // </div>
+    // <div class="bg-light">
+    //    <div v-if="url.length==1">
+    //      <div v-for="value in  info.map(x=> x.title)" class="bg-warning m-5 p-3 text-center rounded-pill">
+    //         <NuxtLink :to="'/sha1/main/'+value">{{ value}}</NuxtLink>
+    //     </div>
+    //    </div>
+    //    <div v-else-if="url.length==2">
+        
+    //     <!-- {{ childerns1 }} -->
+    //     <div v-for="value in childerns1" class="bg-warning m-5 p-3 text-center rounded-pill">
+
+    //         <NuxtLink :to="'/sha1/main/'+finded[0].title+'/'+value.title">{{ value.title }}</NuxtLink>
+        
+    //    </div>
+    //    </div>
+    //     <div v-else-if="url.length==3">
+    //         <!-- {{ finded[0]. }} -->
+    //     <!-- {{ childerns1 }} -->
+    //     <div v-for="value in childerns2.childern" class="bg-warning m-5 p-3 text-center rounded-pill">
+    //     {{ value.title }}
+    //    </div>
+    //    </div>
+
+    // </div>
+
+</script>
+<template>
+
+    <div class="container">
+           <div v-if="url==undefined">
+    route
+   </div>
+   <div v-else>
+    <h1>s</h1>
+    <div>{{ findcurrentcategory(url,info).shakheha}}</div>
+    <div>
+        <span v-for="(value,index) in shakheha">{{ value + (index+1==shakheha.length? '':'/')}}</span>
+    </div>
+    <div class="border m-4 p-3 rounded-pill  text-center bg-secondary text-light " v-for="value in childerns">
+        <NuxtLink :to="'/sha1/'+shakheha.map(x=> x)+'/'+value" style="color: white;text-decoration: none;">
+        {{ value }}
+    </NuxtLink>
+    </div>
+    <div>{{ childerns }}</div>
+   </div>
+    </div>
+
+</template>

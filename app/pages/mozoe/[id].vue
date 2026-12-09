@@ -1,7 +1,12 @@
 <template>
     <div class="container">
-    <h1>{{ f.name }}</h1>
-    {{ f }}
+   <div class="row">
+    <div class="col">
+     <h1>لیست {{ f.name }}</h1>
+
+    </div>
+   </div>
+
     
     <div v-for="(value,index) in f.ar" class="p-3 border w-50 rounded m-3" >
         <!-- <p>{{ value.name }}</p> -->
@@ -23,12 +28,13 @@
             Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reprehenderit sint veniam deleniti rem aliquid, recusandae laudantium optio unde cum laborum ullam amet quo voluptas, temporibus perspiciatis tempore iste adipisci maxime.
         </p> -->
     </div>
+    
     <button class="btn btn-success" @click="add">اضافه</button>
 </div>
 </template>
 <script setup>
     function add(){
-        sessionStorage.setItem('mozoe',f.name)
+        sessionStorage.setItem('mozoe',f.value.name)
         navigateTo('/admin')
     }
     let url=useRoute().params.id
@@ -46,21 +52,26 @@
             ar:null
         }
     ]
-    let f=info.find(x=> x.name==url)
-    console.log(f);
+    const f=ref(info.find(x=> x.name==url))
+
+    let mozoe=null
+    if(f.value.name=='فرهنگی'){
+        mozoe='culture'
+    }else{
+        mozoe='social'
+    }
 
     onMounted(()=>{
-    ar1.value= JSON.parse(localStorage.getItem('social'))
-    info[0].ar=ar1.value
-    // console.log(ar.value);
-    ar2.value= JSON.parse(localStorage.getItem('culture'))
-    info[1].ar=ar2.value
+        f.value.ar= JSON.parse(localStorage.getItem(mozoe))
+  
+
 
     
     })
     let fun= function(i){
+        console.log(f.value.ar);
         console.log(i);
-        ar1.value.splice(i,1)
-        localStorage.setItem('n',JSON.stringify(ar1.value))
+        f.value.ar.splice(i,1)
+        localStorage.setItem(mozoe,JSON.stringify(f.value.ar))
     }
 </script>

@@ -6,7 +6,7 @@ export default defineEventHandler(()=>{
     server:'localhost',
     database:'test',
     user:'sa',
-    password:'H.m20102010',
+    password:'321',
     options:{
         encrypt:false,
         trustServerCertificate:true
@@ -14,7 +14,7 @@ export default defineEventHandler(()=>{
     }
     const pool=new sql.ConnectionPool(conconfig)
     pool.connect().then(async function(poll){
-        let res=await poll.query('SELECT * FROM dbo.Table_1')
+        let res=await poll.query('SELECT * FROM products')
         console.log(res.recordset);
         // return 'res'
         

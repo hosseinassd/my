@@ -1,12 +1,8 @@
 <template>
     <div style="height: 50px;background-color: aqua;display: flex;justify-content: center;align-items: center;">
-        <!-- <NuxtLink style="margin-right: 20px;" to="/">home</NuxtLink>
-    <NuxtLink to="/about">about</NuxtLink> -->
-    <button @click="navigateTo('/admin')">ادمین</button>
-        <h2>
-    شانسی
-
-        </h2>
+        <h1>
+            {{ titlelayout }}
+        </h1>
     </div>
     
     <slot></slot>
