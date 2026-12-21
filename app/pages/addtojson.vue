@@ -1,35 +1,60 @@
 <template>
-    <input type="text" class="form-control m-3 " v-model="inputVal">
-    <button @click="addtojson">تایید</button>
-{{ json1arget }}
+  <div class="p-2">
+    <input  autofocus  class="form-control  mb-2 mt-2" placeholder="اسم" v-model="inputName" type="text" name="" id="">
+    <input   v-for="(value,index) in arinput" v-if="isaddtoroute " class="form-control  mb-2 mt-2" :placeholder="value.placeholder" v-model="value.vModel" type="text" name="" id="">
+    <label for="check">اضافه صفحه جدید</label>
+    <input id="check"  class="m-2" type="checkbox" v-model="isaddtoroute">
+<!-- کد شاخه: {{ shakhelength+1 }} -->
+    <div class="text-center">
+        <button class="btn btn-success w-50" @click="addtojson">تایید</button>
+    </div>
+  </div>
 
 </template>
 <script setup>
-import json1 from '~/utils/jsonarrey';
+const inputName=ref(null)
+const {getshakhe,setshakhe,clearshakhe,shakhelength,changeshakhe}=useshake()
+const isaddtoroute=ref(true)
 
+const arinput=ref([
+
+   {
+    vModel:'',
+    placeholder:'لینک',
+    isaddtoroute:isaddtoroute.value
+
+  },
+   {
+    vModel:'',
+    placeholder:'توضیحات',
+    isaddtoroute:isaddtoroute.value
+
+
+  }
+])
 let router=useRoute()
-const inputVal=ref(null)
-console.log(router.query.title);
 let title=router.query.title
-const json1arget=ref(null)
-if(import.meta.client){
-      json1arget.value= JSON.parse(localStorage.getItem('json1'))
-    console.log(json1arget.value);
-}
 function addtojson(){
-   let f= json1arget.value.find(x=> x.title==title)
-   console.log(f);
-   if(f){
-       f.ar.push(inputVal.value)
-       let index= json1arget.value.findIndex(x=> x==f)
-       console.log(index);
-       json1arget.value[index]=f
-   }else{
-    json1arget.value.push({title:title,ar:[inputVal.value]})
-   }
-    localStorage.setItem('json1',JSON.stringify(json1arget.value))
-    console.log(json1arget.value);
+    if(!inputName.value) {
+        alert('خالی نباشد')
+        return
+    }
+    let f= getshakhe.value?.find((x,index)=> index==title)
+    if(isaddtoroute.value){
+    f.ar.push({value:inputName.value,code:shakhelength.value})
+    changeshakhe(title,f)
 
-    navigateTo('/sha1/'+title)
+    setshakhe({title:inputName.value,ar:[],link:arinput.value[0].vModel,tozihat:arinput.value[1].vModel})
+    
+    }else{
+      // let f= getshakhe.value?.find((x,index)=> index==title)
+    console.log(f);
+    
+      f.ar.push({value:inputName.value})
+      changeshakhe(title,f)
+    console.log(f);
+    
+    }
+   navigateTo('/sha1/'+title)
 }
 </script>

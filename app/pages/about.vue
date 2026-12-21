@@ -36,7 +36,7 @@
         background-color: red;
     } */
 </style>
-<style>
+<style scoped>
  @font-face {
             font-family: iransans;
             src: url(../fonts/IRANSansWeb\(FaNum\)_Light.ttf);

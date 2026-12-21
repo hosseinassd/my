@@ -1,5 +1,5 @@
 <template>
-    <div style="height: 50px;background-color: aqua;display: flex;justify-content: center;align-items: center;">
+    <div style="background-color: #aaa;display: flex;justify-content: center;align-items: center;padding: 5px;">
         <h1>
             {{ titlelayout }}
         </h1>

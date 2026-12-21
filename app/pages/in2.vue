@@ -1,12 +1,12 @@
 <template>
-
+    
     <div>
         <input v-model="name" type="text" placeholder="name" name="" id="">
         <input  v-model="tel"  type="number" name="" placeholder="0913" id="">
         <button @click="add">save</button>
    </div>
    <div>
-    <table>
+    <table class="table">
         <tr>
             <th>nme</th>
             <th>phone</th>
@@ -29,6 +29,8 @@
    </test>
 </template>
 <script setup>
+console.log(l);
+
 // const m=ref('hj')
 // // console.log('llllll');
 // function ab(){
