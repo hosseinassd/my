@@ -46,14 +46,8 @@
 <script setup>
 const {getshakhe,setshakhe,clearshakhe,shakhelength}=useshake()
 const {getshakhetest,setshakhetest,clearshakhetest,shakhelengthtest}=useshaketest()
-let ar=[
-    123,5
-]
 console.log(getshakhetest.value?.find((x,index)=>index==0));
-if(import.meta.client){
-                console.log(JSON.parse(localStorage.getItem('shakhehatest')) || 'jk'
-);
-}
+
 // function addtoshakheha(){
 //     console.log('true');
     

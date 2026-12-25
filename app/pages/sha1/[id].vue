@@ -118,7 +118,7 @@ function funsuredelete(){
           let changedindex= getshakhe.value.findIndex(x=> x==f.value)
            changeshakhe(changedindex,f.value)
             
-         localStorage.setItem('json1',JSON.stringify(getjson1.value))
+      
 
 }
 function deletepage(){

@@ -1,5 +1,6 @@
 <template>
 <!-- {{ f.ar }} -->
+  <div>درسته تا اینجا</div>
 <!-- {{ f }} -->
     <div class="m-2">
         <div class="row "  v-if="f">
@@ -53,28 +54,35 @@
         </div>
           
     </div>
+  <div>درسته تا اینجا</div>
+
 </template>
 <script setup>
 let url=useRoute().params.id
-const pagecode=ref(url)
-const f=ref(null)
-const {getshakhetest,setshakhetest,clearshakhetest,shakhelengthtest,changeshakhetest}=useshaketest()
-console.log();
+console.log(url);
 
-f.value=getshakhetest.value?.find((x,index)=> index==Number(url))
- if(f.value) titlelayout.value=f.value.title
- else{
-    titlelayout.value='پیدا نشد'
- }
+const pagecode=ref(url)
+const {getshakhetest,setshakhetest,clearshakhetest,shakhelengthtest,changeshakhetest}=useshaketest()
+const f=computed(()=>{
+    if(!getshakhetest.value) return
+    const index=Number(url)
+    return getshakhetest.value[index] || null
+})
+
+// f.value=getshakhetest.value?.find((x,index)=> index==Number(url))
+//  if(f.value) titlelayout.value=f.value.title
+//  else{
+//     titlelayout.value='پیدا نشد'
+//  }
 function changecodeinput(){
     navigateTo('/shatest/'+pagecode.value)
 }
 
 function deleteItem(index){    
-    f.value.ar.splice(index,1)
+    f.ar.splice(index,1)
 
-  let changedindex= getshakhetest.value.findIndex(x=> x==f.value)
-   changeshakhetest(changedindex,f.value)
+  let changedindex= getshakhetest.value.findIndex(x=> x==f)
+   changeshakhetest(changedindex,f)
     
         // localStorage.setItem('json1',JSON.stringify(getjson1.value))
 
