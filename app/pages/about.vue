@@ -37,17 +37,17 @@
     } */
 </style>
 <style scoped>
- @font-face {
+ /* @font-face {
             font-family: iransans;
             src: url(../fonts/IRANSansWeb\(FaNum\)_Light.ttf);
         }  
         @font-face {
             font-family: iran;
             src: url(../fonts/IRANSansWeb\(FaNum\).ttf);
-        }  
-        *{
+        }   */
+        /* *{
             font-family: iransans;
-        }
+        } */
         body {
             /* background-color: #ffdcb37a; */
             margin: 0;

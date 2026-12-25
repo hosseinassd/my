@@ -16,7 +16,17 @@
     "mssql": "^12.7.2",
     "nuxt": "^4.5.2",
     "vue": "^3.5.41",
-    "vue-router": "^5.2.0"
+    "vue-router": "^5.2.0",
+    "vuetify": "^4.1.11",
+  
+      "@supabase/supabase-js": "^2.119.0",
+    "jalali-date": "^1.6.0",
+ 
+    "nuxt-auth-utils": "^0.5.30",
+    "pg": "^8.23.1",
+    "swiper": "^14.4.0",
+  
+    "vuetify-nuxt-module": "^1.0.0-rc.5"
   },
   "devDependencies": {
     "@types/mssql": "^12.3.0",

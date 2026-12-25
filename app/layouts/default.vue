@@ -1,8 +1,13 @@
 <template>
-    <div style="background-color: #aaa;display: flex;justify-content: center;align-items: center;padding: 5px;">
-        <h1>
+    <div class="border-bottom p-2 mb-3 text-center">
+        <h1 v-if="titlelayout">
             {{ titlelayout }}
         </h1>
+        
+        <h1 v-else>
+بدون عنوان
+        </h1>
+        
     </div>
     
     <slot></slot>

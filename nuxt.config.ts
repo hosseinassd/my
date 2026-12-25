@@ -7,10 +7,14 @@ export default defineNuxtConfig({
  
 
   modules: [
-    '@vite-pwa/nuxt'
+    '@vite-pwa/nuxt',
+    'vuetify-nuxt-module'
   ],
 
 pwa: {
+  devOptions:{
+    enabled:false
+  },
   registerType: 'autoUpdate',
   workbox: { // به جای generateSW معمولاً از تنظیمات داخل workbox استفاده می‌شود
     navigateFallback:null,
