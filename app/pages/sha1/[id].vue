@@ -1,6 +1,7 @@
 <template>
 {{ Number(url)+1 }}
 {{ getshakhe?.length }}
+{{ f }}
     <div class="mt-2 pa-2">
         <div class="row "  v-if="f">
     <div class="d-flex mt-3 mb-3">
