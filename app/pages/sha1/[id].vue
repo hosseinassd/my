@@ -2,6 +2,13 @@
 {{ Number(url)+1 }}
 {{ getshakhe?.length }}
 {{ f }}
+<div>
+    <div v-if="f?.ar">
+        <div v-for="value in f?.ar"  class="bg-danger text-white text-center rounded-pill pa-2 ma-5">
+            {{ value.value }}
+        </div>
+    </div>
+</div>
     <div class="mt-2 pa-2">
         <div class="row "  v-if="f">
     <div class="d-flex mt-3 mb-3">
@@ -12,11 +19,11 @@
     <input @change="changecodeinput" type="number" class="form-control" min="0" style="width: 20%;" v-model=pagecode ">
     
     </div>
-            <div v-if="f.ar.length" >
+            <div v-if="f.ar?.length" >
                 <div class="col-10  rounded m-5 text-center d-flex justify-content-evenly " v-for="(value,index) in f.ar">
-                    <div v-if="value.code" class="w-100 d-flex justify-content-between align-items-center p-3 rounded-pill border">
-                        <nuxt-link  :to="'/sha1/'+value.code" class="text-decoration-none text-black ">
-                        <span>{{ value.value }}</span>
+                    <div v-if="value?.code" class="w-100 d-flex justify-content-between align-items-center p-3 rounded-pill border">
+                        <nuxt-link  :to="'/sha1/'+value?.code" class="text-decoration-none text-black ">
+                        <span>{{ value?.value }}</span>
                         <!-- <button class="btn btn-danger" @click="deleteItem(index)">حذف</button> -->
                         
                         
@@ -26,7 +33,7 @@
                    
                     </div>
                     <div v-else class="text-decoration-none text-black w-100 d-flex justify-content-between align-items-center p-3 rounded-pill border">
-                         <span>{{ value.value }}</span>
+                         <span>{{ value?.value }}</span>
                         <button class="btn btn-danger" @click="deleteItem(index,value.code)">حذف</button>
                         
                     </div>
